@@ -1,0 +1,3 @@
+"""
+Didata Core Package
+"""
