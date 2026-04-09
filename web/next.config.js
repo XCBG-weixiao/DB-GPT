@@ -22,6 +22,12 @@ const nextConfig = {
   skipTrailingSlashRedirect: true,
   webpack: (config, { isServer }) => {
     config.resolve.fallback = { fs: false };
+    // ESM 模块处理
+    config.module = config.module || {};
+    config.module.rules = config.module.rules || [];
+    config.resolve.extensionAlias = {
+      ".js": [".ts", ".tsx", ".js", ".jsx"],
+    };
     if (!isServer) {
       config.plugins.push(
         new CopyPlugin({
@@ -56,6 +62,13 @@ const withTM = require("next-transpile-modules")([
   "@antv/g6",
   "@antv/graphin",
   "@antv/gpt-vis",
+  "@antv/g2-extension-plot",
+  "@ant-design/plots",
+  "d3-hierarchy",
+  "d3-scale",
+  "d3-shape",
+  "d3-array",
+  "d3-path",
 ]);
 
 module.exports = withTM({
