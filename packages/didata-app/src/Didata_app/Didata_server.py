@@ -101,6 +101,16 @@ def mount_static_files(app: FastAPI, param: ApplicationConfig):
         StaticFiles(directory=STATIC_MESSAGE_IMG_PATH, html=True),
         name="static2",
     )
+
+    # 挂载 python_uploads 目录，使前端可以访问上传的文件
+    python_uploads_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(package_dir))), "python_uploads")
+    os.makedirs(python_uploads_path, exist_ok=True)
+    app.mount(
+        "/python_uploads",
+        StaticFiles(directory=python_uploads_path, html=True),
+        name="python_uploads",
+    )
+
     app.mount(
         "/_next/static", StaticFiles(directory=static_file_path + "/_next/static")
     )

@@ -21,7 +21,7 @@ persist_path = "pilot/data"
 # Model Configurations
 [models]
 [[models.llms]]
-name = "MiniMax-M2.7"
+name = "MiniMax-M2.5"
 provider = "proxy/openai"
 api_base = "https://api.minimaxi.com/v1"
 api_key = "sk-cp-efN20SziVfiGp9pIocDomSlaNyAY1evLHx94XktUjbPkSlouit1Ya7FgazZevF3VV6tTqoixMGCuRj6_b9r0dIAspi1USLdoFdO4S2isWqPhjBgWT63Y48g"
